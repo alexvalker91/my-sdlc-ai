@@ -1,0 +1,39 @@
+{
+  "name": "my-sdlc-ai",
+  "version": "0.1.0",
+  "description": "AI-SDLC kit for Claude Code CLI on Java projects: agents, commands, skills, hooks and MCP setup, installed with npx.",
+  "type": "module",
+  "bin": {
+    "my-sdlc-ai": "bin/cli.mjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "config",
+    "template",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alexvalker91/my-sdlc-ai.git"
+  },
+  "homepage": "https://github.com/alexvalker91/my-sdlc-ai#readme",
+  "bugs": {
+    "url": "https://github.com/alexvalker91/my-sdlc-ai/issues"
+  },
+  "keywords": [
+    "claude-code",
+    "sdlc",
+    "java",
+    "ai",
+    "agents"
+  ],
+  "license": "MIT"
+}

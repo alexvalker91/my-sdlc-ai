@@ -1,0 +1,56 @@
+{
+  "_comment": "MCP servers offered by the installer. Secrets are referenced as ${VAR} and are read from the environment by Claude Code. The server names are load-bearing: agents reference tools as mcp__<server>__<tool>.",
+  "servers": {
+    "epam-jira": {
+      "description": "Jira (jiraeu.epam.com)",
+      "env": ["JIRA_PAT"],
+      "config": {
+        "type": "stdio",
+        "command": "npx",
+        "args": ["-y", "mcp-jira-server"],
+        "env": {
+          "JIRA_BASE_URL": "https://jiraeu.epam.com",
+          "JIRA_PAT": "${JIRA_PAT}"
+        }
+      }
+    },
+    "epam-gitlab": {
+      "description": "GitLab (git.epam.com)",
+      "env": ["GITLAB_PERSONAL_ACCESS_TOKEN"],
+      "config": {
+        "type": "stdio",
+        "command": "npx",
+        "args": ["-y", "@zereight/mcp-gitlab"],
+        "env": {
+          "GITLAB_API_URL": "https://git.epam.com/api/v4",
+          "GITLAB_PERSONAL_ACCESS_TOKEN": "${GITLAB_PERSONAL_ACCESS_TOKEN}"
+        }
+      }
+    },
+    "confluence": {
+      "description": "Confluence (kb.epam.com)",
+      "env": ["CONF_USERNAME", "CONF_TOKEN"],
+      "config": {
+        "type": "stdio",
+        "command": "npx",
+        "args": ["-y", "confluence-mcp-server"],
+        "env": {
+          "CONF_BASE_URL": "https://kb.epam.com",
+          "CONF_MODE": "server",
+          "CONF_AUTH_MODE": "bearer",
+          "CONF_USERNAME": "${CONF_USERNAME}",
+          "CONF_TOKEN": "${CONF_TOKEN}"
+        }
+      }
+    },
+    "playwright": {
+      "description": "Playwright browser automation (UI checks)",
+      "env": [],
+      "config": {
+        "type": "stdio",
+        "command": "npx",
+        "args": ["-y", "@executeautomation/playwright-mcp-server"]
+      }
+    }
+  }
+}

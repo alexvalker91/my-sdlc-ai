@@ -1,0 +1,50 @@
+{
+  "_comment": "Merged into the project's .claude/settings.json. Entries are tracked in the install manifest so uninstall removes only what the kit added.",
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Bash(cat .env*)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push origin --force*)",
+      "Bash(git reset --hard*)",
+      "mcp__epam-gitlab__merge_merge_request",
+      "mcp__epam-gitlab__approve_merge_request"
+    ]
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/sdlc/hooks/prompt-guard.mjs\""
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/sdlc/hooks/bash-guard.mjs\""
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup|clear|compact|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/sdlc/hooks/session-start.mjs\""
+          }
+        ]
+      }
+    ]
+  }
+}
